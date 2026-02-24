@@ -1,0 +1,321 @@
+/* =========================================
+   1. Typography & Custom Font (Variable)
+========================================= */
+@font-face {
+    font-family: 'JadoogarFont';
+    src: url('../fonts/AbarFaNum-VF.woff?v=1.0') format('woff');
+    font-weight: 100 900; 
+    font-style: normal;
+    font-display: swap;
+    font-feature-settings: "ss02";
+    -moz-font-feature-settings: "ss02";
+    font-variation-settings: "CNTR" 60;
+}
+
+h1, h2 {
+     font-family: 'JadoogarFont', sans-serif;
+}
+
+/* ==========================================================================
+   Ultra Premium SaaS Admin UI - Fixed Layout & Bulletproof Tabs
+   ========================================================================== */
+
+#wpcontent { padding-left: 0; }
+
+/* اعمال فونت با قدرت بالا */
+.jwc-premium-admin-wrap,
+.jwc-premium-admin-wrap *,
+.jwc-premium-admin-wrap input,
+.jwc-premium-admin-wrap textarea,
+.jwc-premium-admin-wrap button,
+.jwc-success-toast-overlay,
+.jwc-success-toast-overlay * {
+    font-family: 'JadoogarFont', iransans, vazir, Tahoma, sans-serif !important;
+}
+
+.jwc-premium-admin-wrap {
+    margin: 25px 25px 25px 0;
+    direction: rtl;
+    color: #1e293b;
+    box-sizing: border-box;
+}
+
+/* ساختار اصلی */
+.jwc-app-container {
+    display: flex;
+    max-width: 1300px;
+    height: calc(100vh - 100px);
+    min-height: 700px;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0,0,0,0.03);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    overflow: hidden;
+}
+
+/* سایدبار */
+.jwc-app-sidebar {
+    width: 280px;
+    background: #f8fafc;
+    border-left: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    z-index: 20;
+}
+.jwc-sidebar-header { padding: 35px 25px; display: flex; align-items: center; gap: 15px; }
+
+/* لوگوی جادوگر */
+.jwc-brand-logo {
+    width: 45px; height: 45px;
+    background: #ffffff;
+    border: 1px solid #fecaca;
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 5px 15px rgba(220, 38, 38, 0.12);
+    flex-shrink: 0; padding: 6px;
+}
+.jwc-brand-logo img { width: 100%; height: 100%; object-fit: contain; }
+.jwc-brand-info h2 { margin: 0 0 4px; font-size: 16px; font-weight: 900; color: #0f172a; }
+.jwc-brand-info span { font-size: 11px; color: #64748b; font-weight: bold; }
+
+/* تب‌های سایدبار */
+.jwc-tabs-nav { margin: 15px 0 0 !important; padding: 0 15px !important; list-style: none !important; flex-grow: 1; }
+.jwc-tabs-nav li {
+    padding: 15px 20px !important; margin: 0 0 8px 0 !important; border-radius: 14px !important;
+    cursor: pointer !important; font-weight: 800 !important; font-size: 14px !important; color: #64748b !important;
+    display: flex !important; align-items: center !important; gap: 14px !important; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    border: 1px solid transparent !important; background: transparent !important; box-sizing: border-box !important;
+}
+.jwc-tabs-nav li svg { width: 20px !important; height: 20px !important; opacity: 0.6; transition: 0.3s; flex-shrink: 0; }
+.jwc-tabs-nav li:hover { background: #f1f5f9 !important; color: #1e293b !important; }
+.jwc-tabs-nav li.active {
+    background: #ffffff !important; color: var(--jwc-brand-color) !important;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.04) !important; border: 1px solid #e2e8f0 !important;
+}
+.jwc-tabs-nav li.active svg { opacity: 1; color: var(--jwc-brand-color) !important; }
+
+/* فوتر سایدبار */
+.jwc-sidebar-footer { padding: 25px; text-align: center; border-top: 1px solid #e2e8f0; }
+.jwc-sidebar-footer p { margin: 0 0 10px; font-size: 12px; color: #94a3b8; }
+.jwc-sidebar-footer a { display: block; background: #e2e8f0; color: #475569; text-decoration: none; padding: 10px; border-radius: 10px; font-weight: bold; font-size: 13px; transition: 0.3s; }
+.jwc-sidebar-footer a:hover { background: #cbd5e1; color: #1e293b; }
+
+/* محتوای اصلی */
+.jwc-app-main { flex-grow: 1; display: flex; flex-direction: column; background: #ffffff; overflow: hidden; }
+#jwc-settings-form { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+
+/* ناحیه اسکرول‌دار با جلوگیری از پرش عرض صفحه */
+.jwc-scrollable-area { 
+    flex-grow: 1; 
+    overflow-y: auto; 
+    overflow-x: hidden; 
+    scrollbar-gutter: stable; 
+}
+.jwc-scrollable-area::-webkit-scrollbar { width: 8px; }
+.jwc-scrollable-area::-webkit-scrollbar-track { background: #f1f5f9; }
+.jwc-scrollable-area::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+.jwc-scrollable-area::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+.jwc-tab-content { display: none; padding: 45px 50px 60px; }
+.jwc-tab-content.active { display: block; animation: smoothSlideUp 0.4s ease; }
+@keyframes smoothSlideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+.jwc-page-header { margin-bottom: 40px; }
+.jwc-page-header h1 { margin: 0 0 20px; font-size: 22px; font-weight: 900; color: #0f172a; border: none; padding: 0;}
+.jwc-page-header p { margin: 0; color: #64748b; font-size: 15px; }
+
+.jwc-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 30px; margin-bottom: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.01); }
+.jwc-card h3 { margin: 0 0 25px; font-size: 17px; font-weight: 800; color: #1e293b; display: flex; align-items: center; gap: 10px;}
+.jwc-card h3::before { content:''; display:block; width:4px; height:18px; background:var(--jwc-brand-color); border-radius:4px;}
+
+.jwc-equal-grid { display: flex; gap: 24px; align-items: flex-start; }
+.jwc-equal-grid > div { flex: 1 1 50%; width: 50%; }
+
+.jwc-input-group { display: flex; flex-direction: column; width: 100%; margin-bottom: 20px; box-sizing: border-box;}
+.jwc-input-group label { font-weight: 700; color: #334155; margin-bottom: 10px; font-size: 14px; }
+.jwc-input-group small { color: #94a3b8; margin-top: 8px; font-size: 12px; line-height: 1.6; }
+
+.jwc-app-main input[type="text"], .jwc-app-main input[type="url"], .jwc-app-main input[type="number"], .jwc-app-main textarea, .jwc-app-main select {
+    width: 100%; padding: 14px 18px; border: 1.5px solid #cbd5e1; border-radius: 14px; box-sizing: border-box;
+    background: #f8fafc; color: #0f172a; font-size: 14px; transition: all 0.3s; box-shadow: none;
+    -webkit-appearance: none; appearance: none;
+}
+.jwc-app-main select {
+    background-image: url('data:image/svg+xml;utf8,<svg fill="%2364748b" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat; background-position: left 15px center; cursor: pointer;
+}
+.jwc-app-main input:focus, .jwc-app-main textarea:focus, .jwc-app-main select:focus { background: #ffffff; border-color: var(--jwc-brand-color); box-shadow: 0 0 0 4px rgba(var(--jwc-brand-rgb), 0.15); outline: none; }
+
+
+
+.jwc-app-main textarea { resize: vertical; min-height: 90px; line-height: 1.6;}
+.jwc-app-main input:focus, .jwc-app-main textarea:focus { background: #ffffff; border-color: var(--jwc-brand-color); box-shadow: 0 0 0 4px rgba(var(--jwc-brand-rgb), 0.15); outline: none; }
+
+.jwc-color-control { display: flex; align-items: center; gap: 15px; border: 1.5px solid #cbd5e1; padding: 8px 20px 8px 8px; border-radius: 14px; background: #f8fafc; width: fit-content; }
+.jwc-color-control input[type="color"] { -webkit-appearance: none; border: none; width: 36px; height: 36px; border-radius: 10px; cursor: pointer; padding: 0; background: none; }
+.jwc-color-control input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.jwc-color-control input[type="color"]::-webkit-color-swatch { border: none; border-radius: 10px; }
+.jwc-color-control span { font-weight: bold; font-size: 14px; color: #475569; text-transform: uppercase; }
+
+.jwc-upload-control { display: flex; gap: 12px; }
+.jwc-upload-btn { background: #e2e8f0; color: #334155; border: none; padding: 0 25px; border-radius: 12px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+.jwc-upload-btn:hover { background: #cbd5e1; color: #0f172a; }
+
+.jwc-support-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.jwc-support-card { background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 20px; padding: 25px; transition: 0.3s; }
+.jwc-support-card:hover { border-color: #cbd5e1; box-shadow: 0 10px 30px rgba(0,0,0,0.04); transform: translateY(-2px);}
+.jwc-sup-header { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
+.jwc-sup-header img { width: 45px; height: 45px; background: #f8fafc; padding: 8px; border-radius: 14px; }
+.jwc-sup-header h4 { margin: 0; font-size: 16px; font-weight: 800; color: #0f172a; }
+
+/* دیزاین وضعیت‌ها (صفحه تشکر) */
+.jwc-status-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; margin-bottom: 25px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.01); transition: all 0.3s ease; }
+.jwc-status-box:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.04); border-color: #cbd5e1; }
+.jwc-status-header { display: flex; align-items: center; gap: 16px; padding: 20px 25px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; }
+.jwc-status-header h4 { margin: 0 0 4px; font-size: 15px; font-weight: 800; }
+.jwc-status-header span { font-size: 12px; color: #64748b; font-weight: bold;}
+.jwc-status-badge { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+.jwc-status-fields { padding: 25px; display: flex; flex-direction: column; gap: 0; }
+
+.jwc-success .jwc-status-header { background: #f0fdf4; border-bottom-color: #bbf7d0; }
+.jwc-success .jwc-status-badge { background: #dcfce7; color: #10b981; }
+.jwc-success .jwc-status-header h4 { color: #065f46; }
+
+/* اضافه شدن رنگ آبی برای در انتظار بررسی */
+.jwc-info .jwc-status-header { background: #eff6ff; border-bottom-color: #bfdbfe; }
+.jwc-info .jwc-status-badge { background: #dbeafe; color: #3b82f6; }
+.jwc-info .jwc-status-header h4 { color: #1d4ed8; }
+
+.jwc-error .jwc-status-header { background: #fef2f2; border-bottom-color: #fecaca; }
+.jwc-error .jwc-status-badge { background: #fee2e2; color: #ef4444; }
+.jwc-error .jwc-status-header h4 { color: #991b1b; }
+
+.jwc-warning .jwc-status-header { background: #fffbeb; border-bottom-color: #fef08a; }
+.jwc-warning .jwc-status-badge { background: #fef3c7; color: #f59e0b; }
+.jwc-warning .jwc-status-header h4 { color: #92400e; }
+
+.jwc-gray .jwc-status-header { background: #f8fafc; border-bottom-color: #e2e8f0; }
+.jwc-gray .jwc-status-badge { background: #f1f5f9; color: #64748b; }
+.jwc-gray .jwc-status-header h4 { color: #334155; }
+
+/* فوتر کاملاً ثابت */
+.jwc-app-footer { flex-shrink: 0; background: #ffffff; padding: 20px 40px; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: flex-start; z-index: 10; }
+.jwc-btn-primary { display: flex; align-items: center; justify-content: center; gap: 12px; background: var(--jwc-brand-color) !important; color: #fff !important; border: none !important; padding: 14px 45px !important; border-radius: 14px !important; font-weight: 800 !important; font-size: 15px !important;  cursor: pointer; transition: all 0.3s !important; min-width: 220px; }
+.jwc-btn-primary:hover { transform: translateY(-3px); }
+.jwc-btn-primary:disabled { opacity: 0.7; cursor: not-allowed; transform: none; box-shadow: none !important; }
+
+.jwc-spinner { width: 20px; height: 20px; border: 3px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: jwcSpin 0.8s linear infinite; }
+@keyframes jwcSpin { to { transform: rotate(360deg); } }
+
+/* پاپ‌آپ استایل لوکس (Toast) */
+.jwc-success-toast-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); z-index: 999999; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(5px); opacity: 0; visibility: hidden; transition: 0.3s; }
+.jwc-success-toast-overlay.active { opacity: 1; visibility: visible; }
+.jwc-toast-content { background: #fff; padding: 40px 60px; border-radius: 30px; text-align: center; box-shadow: 0 30px 60px rgba(0,0,0,0.15); transform: scale(0.85); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.jwc-success-toast-overlay.active .jwc-toast-content { transform: scale(1); }
+.jwc-toast-icon { width: 80px; height: 80px; background: #CA0C36; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 10px 25px rgba(16,185,129,0.2); }
+.jwc-toast-icon svg { width: 40px; height: 40px; }
+.jwc-toast-title { margin: 10px 0 15px; font-size: 24px; font-weight: 900; color: #0f172a; }
+.jwc-toast-text { margin: 0; font-size: 15px; color: #64748b; font-weight: bold; }
+
+/* ==========================================================================
+   Mobile & Tablet Responsiveness (طراحی فوق‌حرفه‌ای موبایل)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .jwc-premium-admin-wrap {
+        margin: 15px 0px 15px 10px;
+    }
+    .jwc-equal-grid {
+        display: flex;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    
+    .jwc-app-container {
+        flex-direction: column;
+        height: calc(100vh - 70px);
+        min-height: auto;
+    }
+    
+    .jwc-app-sidebar {
+        width: 100%;
+        border-left: none;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    
+    .jwc-sidebar-header {
+        padding: 20px 20px 10px;
+    }
+    
+    .jwc-sidebar-footer { display: none; }
+    
+    /* رفع مشکل اسکرول افقی تب‌ها در موبایل */
+    .jwc-tabs-nav {
+        display: flex !important;
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        flex-wrap: nowrap !important;
+        white-space: nowrap !important; /* جلوگیری از شکستن متن */
+        margin: 0 !important;
+        padding: 0 15px !important;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .jwc-tabs-nav::-webkit-scrollbar { display: none; }
+    .jwc-tabs-nav { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    .jwc-tabs-nav li {
+        flex: 0 0 auto !important;
+        display: inline-flex !important; /* مهم برای کنار هم ماندن المان‌ها */
+        margin: 0 0 0 10px !important; /* فاصله از سمت چپ */
+        padding: 15px 20px !important;
+        border-radius: 12px 12px 0 0 !important;
+        border-bottom: 3px solid transparent !important;
+        background: transparent !important;
+    }
+    
+    .jwc-tabs-nav li.active {
+        box-shadow: none !important;
+        border: none !important;
+        border-bottom: 3px solid var(--jwc-brand-color) !important;
+        border-radius: 12px 12px 0 0 !important;
+        background: #f8fafc !important;
+    }
+    
+    .jwc-tab-content { 
+        padding: 25px 20px 40px; 
+    }
+    
+    .jwc-page-header h1 { font-size: 20px; }
+    
+    .jwc-grid-2, .jwc-equal-grid, .jwc-support-grid { 
+        grid-template-columns: 1fr !important; 
+        gap: 15px;
+    }
+    .jwc-equal-grid > div { width: 100% !important; }
+    
+    .jwc-card { padding: 20px; margin-bottom: 20px; }
+    
+    .jwc-app-footer {
+        padding: 15px 20px;
+        justify-content: center;
+    }
+    .jwc-btn-primary { width: 100%; padding: 12px !important; font-size: 14px !important;}
+    
+    .jwc-status-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        text-align: right;
+        padding: 15px;
+    }
+    .jwc-status-fields { padding: 15px; }
+    
+    .jwc-upload-control { flex-direction: column; }
+    .jwc-upload-btn { padding: 12px; }
+}
+
+@media (max-width: 480px) {
+    .jwc-brand-info h2 { font-size: 14px; }
+    .jwc-brand-logo { width: 35px; height: 35px; padding: 4px; }
+    .jwc-toast-content { padding: 30px 20px; width: 90%; }
+}
